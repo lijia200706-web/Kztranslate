@@ -1,0 +1,44 @@
+[package]
+name = "kztranslate"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Kztranslate - 纯离线词汇级英汉/汉英翻译（Rust + SQLite）"
+repository = "https://github.com/lijia200706-web/Kztranslate"
+
+# 说明：第一阶段先声明核心引擎依赖（SQLite/序列化/日志），GUI/托盘/UIA 依赖在 UI 阶段加入。
+[dependencies]
+rusqlite = { version = "0.32", default-features = false, features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+unicode-normalization = "0.1"
+thiserror = "1"
+
+log = "0.4"
+env_logger = "0.11"
+eframe = "0.31"
+global-hotkey = "0.11.0"
+tray-icon = "0.24.2"
+muda = "0.19.3"
+crossbeam-channel = "0.5.17"
+windows = { version = "0.61.3", features = ["Win32_Foundation", "Win32_UI_Accessibility", "Win32_System_Com", "Win32_System_Variant", "Win32_System_Ole", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi"] }
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi", "Win32_UI_HiDpi", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_Shell", "Win32_Security", "Win32_UI_Input_KeyboardAndMouse", "Win32_System_DataExchange", "Win32_Graphics_Dwm", "Win32_System_LibraryLoader"] }
+arboard = "3.7.0"
+
+[[bin]]
+name = "Kztranslate"
+path = "src/main.rs"
+
+[[bin]]
+name = "bench_queries"
+path = "src/bin/bench_queries.rs"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+[build-dependencies]
+winres = "0.1.12"
