@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "data_version": "ECCEDICT/ecdict.csv",
+  "build_time": "2026-12-14T16:29:22Z",
+  "db_sha256": "37e6d5cf01053e313068bd8e42d1cbc4fb49dcc7dfb158a1e21c315c5d1c8647",
+  "bytes": 98156544,
+  "entry_count": 768739,
+  "sense_count": 1157334,
+  "single_phonetic": true
+}

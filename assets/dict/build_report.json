@@ -1,0 +1,11 @@
+{
+  "source": "github.com/pangdahua/ECCEDICT ecdict.csv",
+  "csv_rows": 770611,
+  "anomalies": 0,
+  "entries": 768739,
+  "senses_index": 1157334,
+  "inflections": 184466,
+  "db_bytes": 98156544,
+  "db_sha256": "37e6d5cf01053e313068bd8e42d1cbc4fb49dcc7dfb158a1e21c315c5d1c8647",
+  "elapsed_sec": 14.7
+}
